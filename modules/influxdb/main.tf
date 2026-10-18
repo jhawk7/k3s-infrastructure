@@ -70,7 +70,7 @@ resource "helm_release" "influxdb" {
 
             # Create buckets
             influx bucket create --name proxmox-metrics --org proxmox --retention 720h
-
+            influx bucket create --name proxmox2-metrics --org proxmox --retention 720h
           EOT
         }
       }
