@@ -127,3 +127,8 @@ variable "go_bills_parser_external_ip" {
   type      = string
   sensitive = true  
 }
+
+variable "vaultwarden_external_ip" {
+  type      = string
+  sensitive = true  
+}

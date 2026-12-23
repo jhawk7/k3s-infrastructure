@@ -12,3 +12,4 @@ resources:
 - dozzle
 - portainer-agent
 - node-red
+- vaultwarden

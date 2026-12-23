@@ -7,6 +7,7 @@ locals {
     module.go-counter-backend.kustomization_fragment,
     module.cron.kustomization_fragment,
     module.mqtt.kustomization_fragment,
+    module.vaultwarden.kustomization_fragment,
     module.portainer-agent.kustomization_fragment,
     module.node-red.kustomization_fragment,
     module.speedtest.kustomization_fragment,
@@ -110,6 +111,8 @@ module "argocd" {
   argocd_external_ip = var.argocd_external_ip
 }
 
+
+
 resource "time_sleep" "wait_20_seconds_before_phase_5" {
   depends_on = [ time_sleep.wait_20_seconds_before_phase_4 ]
   create_duration = "30s"
@@ -150,6 +153,13 @@ module "portainer-agent" {
   overlays_dir = local.overlays_dir
 }
 
+module "vaultwarden" {
+  depends_on = [ null_resource.create_overlays_dir, module.nfs-storage, time_sleep.wait_20_seconds_before_phase_5 ]
+  source = "./modules/vaultwarden"
+  external_ip = var.vaultwarden_external_ip
+  overlays_dir = local.overlays_dir
+}
+
 module "node-red" {
   depends_on = [ null_resource.create_overlays_dir, module.nfs-storage, time_sleep.wait_20_seconds_before_phase_5 ]
   source = "./modules/node-red"
@@ -184,6 +194,7 @@ resource "local_file" "kustomization" {
     module.go-counter-backend, 
     module.cron,
     module.mqtt,
+    module.vaultwarden,
     module.portainer-agent,
     module.node-red,
     module.speedtest,

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: vaultwarden-svc
+  namespace: vaultwarden
+spec:
+  selector:
+    app: vaultwarden
+  ports:
+    - protocol: TCP
+      port: 8000 # The port you access from outside the cluster
+      targetPort: 80 # The container's internal port
+  type: LoadBalancer # Use NodePort or ClusterIP if LoadBalancer isn't available/desired
+  loadBalancerIP: LB_IP #patched via kustomize
