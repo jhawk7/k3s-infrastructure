@@ -47,6 +47,10 @@ module "metallb" {
   init_dir = local.init_dir
 }
 
+module "kube-reflector" {
+  source = "./modules/kube-reflector"
+}
+
 resource "time_sleep" "wait_30_seconds_before_phase_2" {
   create_duration = "30s"
 }

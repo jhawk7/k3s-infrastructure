@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: excalidraw
+  namespace: excalidraw
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: excalidraw
+  template:
+    metadata:
+      labels:
+        app: excalidraw
+    spec:
+      imagePullSecrets:
+      - name: default-registry-credentials
+        nodeSelector:
+          type: agent
+      containers:
+      - name: excalidraw
+        image: excalidraw/excalidraw:latest
+        ports:
+          - containerPort: 80
