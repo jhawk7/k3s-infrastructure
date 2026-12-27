@@ -20,7 +20,7 @@ spec:
         runAsGroup: 101
         fsGroup: 101
       imagePullSecrets:
-      - name: apps-registry-credentials
+      - name: docker-registry-credentials
       nodeSelector:
         type: agent
         kubernetes.io/arch: arm64

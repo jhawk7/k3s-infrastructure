@@ -49,13 +49,7 @@ output "kustomization_fragment" {
         namespace = "mqtt",
         envs = ["env_files/mqtt-exporter.env"],
         type = "Opaque"
-      }, 
-      {
-        name = "${local.namespace}-registry-credentials",
-        namespace = local.namespace,
-        files = [".dockerconfigjson=env_files/.docker-config.json"],
-        type = "kubernetes.io/dockerconfigjson"
-      }
+      } 
     ]
   }
 }

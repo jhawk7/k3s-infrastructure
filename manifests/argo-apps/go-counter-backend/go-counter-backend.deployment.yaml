@@ -16,7 +16,7 @@ spec:
         kubernetes.io/arch: arm64
         type: agent
       imagePullSecrets:
-      - name: go-counter-registry-credentials
+      - name: docker-registry-credentials
       containers:
       - name: go-counter-producer
         image: jhawk7/go-counter-producer@sha256:e8136f4967fcf67fa8a51b3f49a971c4fc204d535d716e6b9ee40f2c7526b3e1

@@ -64,6 +64,8 @@ spec:
     spec:
       nodeSelector:
         type: agent
+      imagePullSecrets:
+      - name: docker-registry-credentials
       serviceAccountName: portainer-sa-clusteradmin
       containers:
       - name: portainer-agent

@@ -8,22 +8,7 @@ resource "kubernetes_namespace_v1" "opentel" {
   }
 }
 
-resource "kubernetes_secret_v1" "docker_registry" {
-  depends_on = [ kubernetes_namespace_v1.opentel ]
-  metadata {
-    name      = "${local.namespace}-registry-credentials"
-    namespace = local.namespace
-  }
-
-  # Use the specific Kubernetes type for registry credentials
-  type = "kubernetes.io/dockerconfigjson"
-  data = {
-    ".dockerconfigjson" = file("${path.root}/manifests/overlays/env_files/.docker-config.json")
-  }
-}
-
 resource "helm_release" "otel_collector" {
-  depends_on = [ kubernetes_secret_v1.docker_registry ]
   name       = "opentelemetry-collector"
   repository = "https://open-telemetry.github.io/opentelemetry-helm-charts"
   chart      = "opentelemetry-collector"
@@ -39,7 +24,7 @@ resource "helm_release" "otel_collector" {
         tag = "latest"
       } 
       imagePullSecrets = [
-        { name = "${local.namespace}-registry-credentials" }
+        { name = "docker-registry-credentials" }
       ]
       nodeSelector = {
         type = "agent"

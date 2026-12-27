@@ -20,7 +20,7 @@ spec:
       nodeSelector:
         kubernetes.io/hostname: node7
       imagePullSecrets:
-        - name: speedtest-registry-credentials
+        - name: docker-registry-credentials
       containers:
       - name: speedtest-exporter
         image: miguelndecarvalho/speedtest-exporter

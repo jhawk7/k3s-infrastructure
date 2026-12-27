@@ -19,22 +19,8 @@ resource "kubernetes_secret_v1" "influxdb_auth" {
   data = jsondecode(file("${path.root}/manifests/overlays/env_files/influxdb-auth.json"))
 }
 
-resource "kubernetes_secret_v1" "docker_registry" {
-  depends_on = [ kubernetes_namespace_v1.influxdb ]
-  metadata {
-    name      = "${local.namespace}-registry-credentials"
-    namespace = local.namespace
-  }
-
-  # Use the specific Kubernetes type for registry credentials
-  type = "kubernetes.io/dockerconfigjson"
-  data = {
-    ".dockerconfigjson" = file("${path.root}/manifests/overlays/env_files/.docker-config.json")
-  }
-}
-
 resource "helm_release" "influxdb" {
-  depends_on = [ kubernetes_secret_v1.influxdb_auth, kubernetes_secret_v1.docker_registry ]
+  depends_on = [ kubernetes_secret_v1.influxdb_auth ]
   name       = "influxdb"
   repository = "https://helm.influxdata.com/"
   chart      = "influxdb2"
@@ -44,7 +30,7 @@ resource "helm_release" "influxdb" {
   values = [
     yamlencode({
       image = {
-        pullSecrets = ["${local.namespace}-registry-credentials"]
+        pullSecrets = ["docker-registry-credentials"]
       }
       service = {
         type = "LoadBalancer"

@@ -77,7 +77,7 @@ spec:
     spec:
       serviceAccountName: pod-viewer
       imagePullSecrets:
-        - name: dozzle-registry-credentials
+        - name: docker-registry-credentials
       containers:
         - name: dozzle
           image: amir20/dozzle:latest

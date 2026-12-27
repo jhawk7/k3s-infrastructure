@@ -50,12 +50,6 @@ output "kustomization_fragment" {
         namespace = "go-counter"
         envs = ["env_files/go-counter-producer.env"]
         type = "Opaque"
-      },
-      {
-        name = "${local.namespace}-registry-credentials",
-        namespace = local.namespace,
-        files = [".dockerconfigjson=env_files/.docker-config.json"],
-        type = "kubernetes.io/dockerconfigjson"
       }
     ]
   }

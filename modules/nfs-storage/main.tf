@@ -11,21 +11,7 @@ resource "kubernetes_namespace_v1" "nfs_csi_provisioner" {
   }
 }
 
-resource "kubernetes_secret_v1" "docker_registry" {
-  depends_on = [ kubernetes_namespace_v1.nfs_csi_provisioner ]
-  metadata {
-    name      = "${local.namespace}-registry-credentials"
-    namespace = local.namespace
-  }
-
-  # Use the specific Kubernetes type for registry credentials
-  type = "kubernetes.io/dockerconfigjson"
-  data = {
-    ".dockerconfigjson" = file("${path.root}/manifests/overlays/env_files/.docker-config.json")
-  }
-}
 resource "helm_release" "csi_driver_nfs" {
-  depends_on = [ kubernetes_secret_v1.docker_registry ]
   name       = "csi-driver-nfs"
   repository = "https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts"
   chart      = "csi-driver-nfs"
@@ -36,7 +22,7 @@ resource "helm_release" "csi_driver_nfs" {
   values = [
     yamlencode({
       imagePullSecrets = [
-        { name = "${local.namespace}-registry-credentials" }
+        { name = "docker-registry-credentials" }
       ]
       controller = {
         nodeSelector = {

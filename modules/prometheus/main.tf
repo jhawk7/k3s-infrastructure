@@ -11,25 +11,7 @@ resource "kubernetes_namespace_v1" "prometheus" {
   }
 }
 
-# create docker registry secrets in each namespace
-resource "kubernetes_secret_v1" "docker_registry" {
-  depends_on = [ kubernetes_namespace_v1.prometheus ]
-  metadata {
-    name      = "${local.namespace}-registry-credentials"
-    namespace = local.namespace
-  }
-
-  # Use the specific Kubernetes type for registry credentials
-  type = "kubernetes.io/dockerconfigjson"
-
-  data = {
-    ".dockerconfigjson" = file("${path.root}/manifests/overlays/env_files/.docker-config.json")
-  }
-}
-
-
 resource "helm_release" "prometheus" {
-  depends_on = [ kubernetes_secret_v1.docker_registry ]
   name       = "prometheus"
   chart = "oci://ghcr.io/prometheus-community/charts/prometheus"
   namespace  = local.namespace
@@ -38,7 +20,7 @@ resource "helm_release" "prometheus" {
   values = [
     yamlencode({
       imagePullSecrets = [
-        { name = "${local.namespace}-registry-credentials" }
+        { name = "docker-registry-credentials" }
       ]
       server = {
         persistentVolume = {
@@ -60,7 +42,7 @@ resource "helm_release" "prometheus" {
       extraScrapeConfigs = local.extraScrapeConfigs
       prometheus-pushgateway = {
         imagePullSecrets = [
-          { name = "${local.namespace}-registry-credentials" }
+          { name = "docker-registry-credentials" }
         ]
         enabled = true
         service = {

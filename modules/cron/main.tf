@@ -22,12 +22,6 @@ output "kustomization_fragment" {
         namespace = "cron"
         envs = ["env_files/cron-clean-dw.env"]
         type = "Opaque"
-      },
-      {
-        name = "${local.namespace}-registry-credentials",
-        namespace = local.namespace,
-        files = [".dockerconfigjson=env_files/.docker-config.json"],
-        type = "kubernetes.io/dockerconfigjson"
       }
     ]
   }  

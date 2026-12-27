@@ -8,9 +8,9 @@ locals {
     module.cron.kustomization_fragment,
     module.mqtt.kustomization_fragment,
     module.vaultwarden.kustomization_fragment,
+    module.excalidraw.kustomization_fragment,
     module.portainer-agent.kustomization_fragment,
     module.node-red.kustomization_fragment,
-    module.speedtest.kustomization_fragment,
     module.dozzle.kustomization_fragment,
     module.apps.kustomization_fragment
   ]
@@ -47,8 +47,8 @@ module "metallb" {
   init_dir = local.init_dir
 }
 
-module "kube-reflector" {
-  source = "./modules/kube-reflector"
+module "kube-replicator" {
+  source = "./modules/kube-replicator"
 }
 
 resource "time_sleep" "wait_30_seconds_before_phase_2" {
@@ -164,16 +164,18 @@ module "vaultwarden" {
   overlays_dir = local.overlays_dir
 }
 
+module "excalidraw" {
+  depends_on = [ null_resource.create_overlays_dir, module.nfs-storage, time_sleep.wait_20_seconds_before_phase_5 ]
+  source = "./modules/excalidraw"
+  external_ip = var.excalidraw_external_ip
+  overlays_dir = local.overlays_dir
+}
+
 module "node-red" {
   depends_on = [ null_resource.create_overlays_dir, module.nfs-storage, time_sleep.wait_20_seconds_before_phase_5 ]
   source = "./modules/node-red"
   external_ip = var.node_red_external_ip
   overlays_dir = local.overlays_dir
-}
-
-module "speedtest" {
-  depends_on = [ null_resource.create_overlays_dir, time_sleep.wait_20_seconds_before_phase_5 ]
-  source = "./modules/speedtest"
 }
 
 module "dozzle" {
@@ -199,9 +201,9 @@ resource "local_file" "kustomization" {
     module.cron,
     module.mqtt,
     module.vaultwarden,
+    module.excalidraw,
     module.portainer-agent,
     module.node-red,
-    module.speedtest,
     module.apps
   ]
 

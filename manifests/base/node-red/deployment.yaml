@@ -22,7 +22,7 @@ spec:
       securityContext:
         fsGroup: 1000 
       imagePullSecrets:
-      - name: node-red-registry-credentials
+      - name: docker-registry-credentials
       containers:
       - name: node-red
         image: nodered/node-red:latest

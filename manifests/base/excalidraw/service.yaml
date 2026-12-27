@@ -1,11 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: excalidraw
+  name: excalidraw-svc
   namespace: excalidraw
 spec:
   selector:
     app: excalidraw
+  type: LoadBalancer
+  loadBalancerIP: PATCHED # patched via kustomize
   ports:
     - port: 8200
       targetPort: 80

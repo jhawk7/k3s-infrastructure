@@ -132,3 +132,8 @@ variable "vaultwarden_external_ip" {
   type      = string
   sensitive = true  
 }
+
+variable "excalidraw_external_ip" {
+  type      = string
+  sensitive = true  
+}

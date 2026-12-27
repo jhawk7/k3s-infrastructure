@@ -39,7 +39,7 @@ spec:
         app: mqtt
     spec:
       imagePullSecrets:
-      - name: mqtt-registry-credentials
+      - name: docker-registry-credentials
       nodeSelector:
         type: agent
         kubernetes.io/arch: arm64

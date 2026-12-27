@@ -24,21 +24,8 @@ resource "kubernetes_secret_v1" "grafana_creds" {
   data = jsondecode(file("${path.root}/manifests/overlays/env_files/grafana-creds.json"))
 }
 
-resource "kubernetes_secret_v1" "docker_registry" {
-  metadata {
-    name      = "${local.namespace}-registry-credentials"
-    namespace = local.namespace
-  }
-
-  # Use the specific Kubernetes type for registry credentials
-  type = "kubernetes.io/dockerconfigjson"
-  data = {
-    ".dockerconfigjson" = file("${path.root}/manifests/overlays/env_files/.docker-config.json")
-  }
-}
-
 resource "helm_release" "grafana" {
-  depends_on = [ kubernetes_secret_v1.docker_registry, kubernetes_secret_v1.grafana_creds ]
+  depends_on = [ kubernetes_secret_v1.grafana_creds ]
 	name       = "grafana"
 	chart = "oci://ghcr.io/grafana-community/helm-charts/grafana"
 	namespace  = local.namespace
@@ -48,7 +35,7 @@ resource "helm_release" "grafana" {
 		yamlencode({
       global = {
         imagePullSecrets = [
-          { name = "${local.namespace}-registry-credentials" }
+          { name = "docker-registry-credentials" }
         ]
       }
 			service = {

@@ -71,12 +71,6 @@ output "kustomization_fragment" {
         namespace = local.namespace,
         envs = ["env_files/go-bills-api.env"],
         type = "Opaque"
-      },
-      {
-        name = "${local.namespace}-registry-credentials",
-        namespace = local.namespace,
-        files = [".dockerconfigjson=env_files/.docker-config.json"],
-        type = "kubernetes.io/dockerconfigjson"
       }
     ]
   }

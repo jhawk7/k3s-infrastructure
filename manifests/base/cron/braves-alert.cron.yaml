@@ -15,7 +15,7 @@ spec:
       template:
         spec:
           imagePullSecrets:
-            - name: cron-registry-credentials
+            - name: docker-registry-credentials
           nodeSelector:
             kubernetes.io/arch: arm64
           containers:

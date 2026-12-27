@@ -1,5 +1,5 @@
 locals {
-  namespace = "default"
+  namespace = "kube-system"
 }
 
 resource "kubernetes_secret_v1" "docker_registry" {
@@ -7,9 +7,7 @@ resource "kubernetes_secret_v1" "docker_registry" {
     name      = "docker-registry-credentials"
     namespace = local.namespace
     annotations = {
-      "reflector.v1.k8s.emberstack.com/reflection-allowed" = "true",
-      "reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces" = "excalidraw"
-      "reflector.v1.k8s.emberstack.com/reflection-auto-enabled" = "true"
+      "replicator.v1.mittwald.de/replicate-to" = ".*"
     }
   }
 
@@ -20,15 +18,16 @@ resource "kubernetes_secret_v1" "docker_registry" {
   }
 }
 
-resource "helm_release" "kube_reflector" {
+resource "helm_release" "kube_replicator" {
   depends_on = [ kubernetes_secret_v1.docker_registry ]
-  name       = "kube-reflector"
-  repository = "oci://ghcr.io/emberstack/helm-charts"
-  chart      = "reflector"
+  name       = "kube-replicator"
+  repository = "https://helm.mittwald.de"
+  chart      = "kubernetes-replicator"
   namespace  = local.namespace
 
   values = [
     yamlencode({
+      pushAllowedSourceNamespaces: ["kube-system"]
       imagePullSecrets = [
         { name = "docker-registry-credentials" }
       ]

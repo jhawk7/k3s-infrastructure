@@ -18,7 +18,7 @@ spec:
         app: vaultwarden
     spec:
       imagePullSecrets:
-      - name: vaultwarden-registry-credentials
+      - name: docker-registry-credentials
       nodeSelector:
         type: agent
       containers:
