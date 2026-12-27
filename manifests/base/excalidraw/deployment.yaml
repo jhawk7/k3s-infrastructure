@@ -1,3 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: excalidraw
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -14,9 +19,9 @@ spec:
         app: excalidraw
     spec:
       imagePullSecrets:
-      - name: default-registry-credentials
-        nodeSelector:
-          type: agent
+      - name: docker-registry-credentials
+      nodeSelector:
+        type: agent
       containers:
       - name: excalidraw
         image: excalidraw/excalidraw:latest

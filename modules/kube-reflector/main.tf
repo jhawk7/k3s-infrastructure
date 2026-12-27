@@ -3,13 +3,13 @@ locals {
 }
 
 resource "kubernetes_secret_v1" "docker_registry" {
-  depends_on = [ kubernetes_namespace_v1.reflector ]
   metadata {
-    name      = "${local.namespace}-registry-credentials"
+    name      = "docker-registry-credentials"
     namespace = local.namespace
     annotations = {
       "reflector.v1.k8s.emberstack.com/reflection-allowed" = "true",
       "reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces" = "excalidraw"
+      "reflector.v1.k8s.emberstack.com/reflection-auto-enabled" = "true"
     }
   }
 
@@ -30,7 +30,7 @@ resource "helm_release" "kube_reflector" {
   values = [
     yamlencode({
       imagePullSecrets = [
-        { name = "${local.namespace}-registry-credentials" }
+        { name = "docker-registry-credentials" }
       ]
       nodeSelector = {
         type = "controller"
