@@ -178,3 +178,20 @@ resource "helm_release" "grafana" {
   ]
 }
 
+# Config map for additional dashboards to avoid 1 MiB etcd limit for config maps. 
+resource "kubernetes_config_map_v1" "grafana_dashboards" {
+  for_each = fileset("${path.root}/additional-grafana-dashboards/", "*.json")
+
+  metadata {
+    # Generates a valid K8s name, e.g., "grafana-dashboard-node-exporter"
+    name      = "grafana-dashboard-${lower(replace(trimsuffix(each.key, ".json"), "_", "-"))}"
+    namespace = local.namespace # Match your Grafana namespace
+  }
+
+  data = {
+    # Minifies the JSON to save space and stay well under the 1 MiB etcd limit
+    "${each.key}" = jsonencode(jsondecode(file("${path.root}/additional-grafana-dashboards/${each.key}")))
+  }
+}
+
+

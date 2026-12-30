@@ -78,7 +78,7 @@ module "prometheus" {
   node6_ip = var.node6_ip
   znas_ip = var.znas_ip
   vnode_ip = var.vnode_ip
-  vnode2_ip = var.vnode2_ip
+  gpu_host_ip = var.gpu_host_ip
 }
 
 module "grafana" {

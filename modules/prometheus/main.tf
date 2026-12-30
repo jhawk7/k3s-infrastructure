@@ -65,15 +65,9 @@ locals {
     - job_name: 'vnode'
       static_configs:
         - targets: ['${var.vnode_ip}:9100']
-    - job_name: 'vnode2'
-      static_configs:
-        - targets: ['${var.vnode2_ip}:9100']
     - job_name: 'znas'
       static_configs:
         - targets: ['${var.znas_ip}:9100']
-    - job_name: 'pihole'
-      static_configs:
-        - targets: ['${var.node6_ip}:9617']  
     - job_name: 'samba-exporter-nas'
       metrics_path: metrics
       scrape_interval: 10s
@@ -95,5 +89,8 @@ locals {
     - job_name: technitium
       static_configs:
         - targets: ['${var.node6_ip}:9105']
+    - job_name: nvidia-gpu-exporter
+      static_configs:
+        - targets: ['${var.gpu_host_ip}:9835']
   EOT
 }

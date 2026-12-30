@@ -22,5 +22,6 @@ manifests/overlays/*.yaml
 
 #grafana dashboards
 grafana-dashboards/
+additional-grafana-dashboards/
 
 *.zip

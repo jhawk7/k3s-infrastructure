@@ -48,12 +48,12 @@ variable "vnode_ip" {
   sensitive = true
 }
 
-variable "vnode2_ip" {
+variable "znas_ip" {
   type      = string
   sensitive = true
 }
 
-variable "znas_ip" {
+variable "gpu_host_ip" {
   type      = string
   sensitive = true
 }
